@@ -136,6 +136,7 @@ module.exports = async (client, message) => {
           //run the command with the parameters:  client, message, args, Cmduser, text, prefix,
           command.run(client, message, args, args.join(` `).split(`++`).filter(Boolean), message.member, args.join(` `), prefix);
         } catch (error) {
+          console.error(`[messageCreate] Error executing command "${cmd}":`, error.stack || error);
           if (settings.somethingwentwrong_cmd) {
             return message.reply({
               embeds: [new Discord.MessageEmbed()

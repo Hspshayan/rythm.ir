@@ -26,7 +26,7 @@ module.exports = async (client) => {
                     client.on(eventName, event.bind(null, client));
                     amount++;
                 } catch (e) {
-                    console.log(e)
+                    console.error(`[events] Failed to load event "${file}" from "${dir}":`, e.stack || e);
                 }
             }
         }

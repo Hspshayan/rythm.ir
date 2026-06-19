@@ -22,10 +22,10 @@ module.exports = (client) => {
       .on(`playSong`, async (queue, track) => {
         try {
           client.guilds.cache.get(queue.id).me.voice.setDeaf(true).catch((e) => {
-            //console.log(e.stack ? String(e.stack).grey : String(e).grey)
+            console.error('[distubeEvent] Failed to self-deafen:', e.message);
           })
         } catch (error) {
-          console.log(error)
+          console.error('[distubeEvent] Error in setDeaf:', error.stack || error);
         }
         try {
           var newQueue = client.distube.getQueue(queue.id)
@@ -47,7 +47,7 @@ module.exports = (client) => {
           /**
            * @INFORMATION - EDIT THE SONG MESSAGE EVERY 10 SECONDS!
            */
-          try{clearInterval(songEditInterval)}catch(e){}
+          try{clearInterval(songEditInterval)}catch(e){ console.error('[distubeEvent] Failed to clear song edit interval:', e.message); }
           songEditInterval = setInterval(async () => {
             if (!lastEdited) {
               try{
@@ -534,7 +534,7 @@ module.exports = (client) => {
         }
       });
   } catch (e) {
-    console.log(String(e.stack).bgRed)
+    console.error('[distubeEvent] Critical error in distube event setup:', e.stack || e);
   }
 
   function receiveQueueData(newQueue, newTrack) {

@@ -76,7 +76,8 @@ function customplaylistembed(lyrics, song) {
         }
         return embeds;
     } catch (error) {
-        console.log(error)
+        console.error('[customplaylistembed] Failed to build embeds:', error.stack || error);
+        return [];
     }
 }
 
@@ -98,7 +99,8 @@ function lyricsEmbed(lyrics, song) {
         }
         return embeds;
     } catch (error) {
-        console.log(error)
+        console.error('[lyricsEmbed] Failed to build embeds:', error.stack || error);
+        return [];
     }
 }
   module.exports.replacemsg = replacedefaultmessages
@@ -353,7 +355,8 @@ function onCoolDown(message, command) {
       }
       return array;
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[shuffle] Error:', e.stack || e);
+      return array;
     }
   }
   
@@ -366,7 +369,7 @@ function onCoolDown(message, command) {
     try {
       return new Intl.DateTimeFormat("en-US").format(date);
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[formatDate] Error:', e.stack || e);
       return false;
     }
   }
@@ -473,7 +476,8 @@ function onCoolDown(message, command) {
         }, delayInms);
       });
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[delay] Error:', e.stack || e);
+      return Promise.resolve();
     }
   }
   
@@ -486,7 +490,8 @@ function onCoolDown(message, command) {
     try {
       return Math.floor(Math.random() * Math.floor(max));
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[getRandomInt] Error:', e.stack || e);
+      return 0;
     }
   }
   
@@ -500,7 +505,8 @@ function onCoolDown(message, command) {
     try {
       return Math.floor(Math.random() * Math.floor((max - min) + min));
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[getRandomNum] Error:', e.stack || e);
+      return min || 0;
     }
   }
   
@@ -515,19 +521,20 @@ function onCoolDown(message, command) {
    */
   function createBar(total, current, size = 25, line = "▬", slider = "🔷") {
     try {
-      if (!total) throw "MISSING MAX TIME";
-      if (!current) return `**[${mover}${line.repeat(size - 1)}]**`;
+      if (!total) throw new Error("MISSING MAX TIME");
+      if (!current) return `**[${slider}${line.repeat(size - 1)}]**`;
       let bar = current > total 
           ? [line.repeat(size / 2 * 2), (current / total) * 100] 
           : [line.repeat(Math.round(size / 2 * (current / total))).replace(/.$/, slider) 
             + line.repeat(size - Math.round(size * (current / total)) + 1), current / total];
-      if (!String(bar).includes(mover)) {
-        return `**[${mover}${line.repeat(size - 1)}]**`;
+      if (!String(bar).includes(slider)) {
+        return `**[${slider}${line.repeat(size - 1)}]**`;
       } else{
         return `**[${bar[0]}]**`;
       }
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[createBar] Error:', e.stack || e);
+      return `**[${slider}${line.repeat(size - 1)}]**`;
     }
   }
   
@@ -544,7 +551,8 @@ function onCoolDown(message, command) {
       if (h < 1) return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + " | " + (Math.floor(millis / 1000)) + " Seconds";
       else return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + " | " + (Math.floor(millis / 1000)) + " Seconds";
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[format] Error:', e.stack || e);
+      return "0:00 | 0 Seconds";
     }
   }
   
@@ -557,7 +565,8 @@ function onCoolDown(message, command) {
     try {
       return str.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[escapeRegex] Error:', e.stack || e);
+      return str;
     }
   }
   
@@ -579,7 +588,8 @@ function onCoolDown(message, command) {
       }
       return array;
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[arrayMove] Error:', e.stack || e);
+      return array;
     }
   }
   
@@ -637,7 +647,9 @@ function onCoolDown(message, command) {
            embeds.push(embed);
          }
          embeds;
-       } catch {}
+       } catch (e) {
+         console.error('[swap_pages] Error building array embeds:', e.stack || e);
+       }
      } else {
        try {
          let k = 1000;
@@ -652,13 +664,15 @@ function onCoolDown(message, command) {
            embeds.push(embed);
          }
          embeds;
-       } catch {}
+       } catch (e) {
+         console.error('[swap_pages] Error building string embeds:', e.stack || e);
+       }
      }
      if (embeds.length === 0) return message.channel.send({embeds: [new MessageEmbed()
      .setTitle(`${emoji.msg.ERROR} No Content added to the SWAP PAGES Function`)
      .setColor(ee.wrongcolor)
-     .setFooter(ee.footertext, ee.footericon)]}).catch(e => console.log("THIS IS TO PREVENT A CRASH"))
-     if (embeds.length === 1) return message.channel.send({embeds: [embeds[0]]}).catch(e => console.log("THIS IS TO PREVENT A CRASH"))
+     .setFooter(ee.footertext, ee.footericon)]}).catch(e => console.error('[swap_pages] Failed to send empty content message:', e.message))
+     if (embeds.length === 1) return message.channel.send({embeds: [embeds[0]]}).catch(e => console.error('[swap_pages] Failed to send single embed:', e.message))
    
      let button_back = new MessageButton().setStyle('SUCCESS').setCustomId('1').setEmoji("833802907509719130").setLabel("Back")
      let button_home = new MessageButton().setStyle('DANGER').setCustomId('2').setEmoji("🏠").setLabel("Home")
@@ -717,7 +731,7 @@ function onCoolDown(message, command) {
    async function swap_pages2(client, message, embeds) {
      let currentPage = 0;
      let cmduser = message.author;
-     if (embeds.length === 1) return message.channel.send({embeds: [embeds[0]]}).catch(e => console.log("THIS IS TO PREVENT A CRASH"))
+     if (embeds.length === 1) return message.channel.send({embeds: [embeds[0]]}).catch(e => console.error('[swap_pages2] Failed to send single embed:', e.message))
      let button_back = new MessageButton().setStyle('SUCCESS').setCustomId('1').setEmoji("833802907509719130").setLabel("Back")
      let button_home = new MessageButton().setStyle('DANGER').setCustomId('2').setEmoji("🏠").setLabel("Home")
      let button_forward = new MessageButton().setStyle('SUCCESS').setCustomId('3').setEmoji('832598861813776394').setLabel("Forward")
@@ -784,6 +798,6 @@ function onCoolDown(message, command) {
         type: "PLAYING",
       });
     } catch (e) {
-      console.log(String(e.stack).bgRed)
+      console.error('[change_status] Error:', e.stack || e);
     }
   }
