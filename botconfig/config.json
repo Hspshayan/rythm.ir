@@ -1,12 +1,12 @@
 {
-  "token": "OTIzNjc4NzM4NzY2NTEyMTU4.YcTg3A.rC6Tr9AGL91ncfBqYiIHh0hh1Ek",
+  "token": "DISCORD_BOT_TOKEN",
   "prefix": "+",
-  "ksoftapi": "ggdggdgdgdggz45tnffnbbarrbrre",
-  "youtubeCookie": "AIzaSyCsb_Js7VyH-U7WoE8UutTV-f2hjvt7myc",
+  "ksoftapi": "KSOFT_API_KEY",
+  "youtubeCookie": "YOUTUBE_COOKIE",
   "spotify_api": {
         "enabled": true, "_COMMENT_": "Set it to false, if you want to scrape, when on true you can get spotify playlists with 100+ Tracks",
-        "clientSecret": "bf699c4110694e96bfe840c5ba562838",
-        "clientId": "de18f54592214eacb00b14cf090fd8a8"
+        "clientSecret": "SPOTIFY_CLIENT_SECRET",
+        "clientId": "SPOTIFY_CLIENT_ID"
   },
   "loadSlashsGlobal": true, "_COMMENT_": "Set it to true, when your Slash Commands are ready, false loads instant true loads slow but stable! (GLOBAL/GUILD COMMANDS, DISCORD DOCS!)"
 }
