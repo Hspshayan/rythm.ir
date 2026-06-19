@@ -1,0 +1,13 @@
+{
+  "name": "rythm.ir",
+  "version": "1.0.0",
+  "description": "Discord Music Bot",
+  "scripts": {
+    "test": "jest --coverage --forceExit",
+    "test:watch": "jest --watch --forceExit"
+  },
+  "devDependencies": {
+    "discord.js": "^13.17.1",
+    "jest": "^29.7.0"
+  }
+}
