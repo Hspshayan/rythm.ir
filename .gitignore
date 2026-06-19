@@ -1,0 +1,15 @@
+node_modules/
+
+# Secrets - never commit tokens or API keys
+.env
+.env.*
+!.env.example
+
+# SQLite databases
+databases/**/*.sqlite
+databases/**/*.sqlite-shm
+databases/**/*.sqlite-wal
+
+# OS files
+.DS_Store
+Thumbs.db

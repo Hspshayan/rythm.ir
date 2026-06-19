@@ -1,7 +1,7 @@
 const {
   MessageEmbed
 } = require("discord.js");
-const config = require("../../botconfig/config.json");
+const config = require("../../botconfig/loadConfig");
 const ee = require("../../botconfig/embed.json");
 const settings = require("../../botconfig/settings.json");
 const websiteSettings = require("../../dashboard/settings.json");
@@ -71,7 +71,7 @@ module.exports = {
           .setColor(ee.wrongcolor)
           .setFooter(ee.footertext, ee.footericon)
           .setTitle(`${client.allEmojis.x} ERROR | An error occurred`)
-          .setDescription(`\`\`\`${e.message ? String(e.message).substr(0, 2000) : String(e).substr(0, 2000)}\`\`\``)
+          .setDescription(`An unexpected error occurred. Please try again later.`)
         ]
       });
     }

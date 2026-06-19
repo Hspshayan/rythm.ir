@@ -1,6 +1,6 @@
 const { readdirSync, lstatSync } = require("fs");
 const { SlashCommandBuilder } = require('@discordjs/builders');
-const config = require("../botconfig/config.json");
+const config = require("../botconfig/loadConfig");
 const dirSetup = [{
 			"Folder": "Info", "CmdName": "info",
 			"CmdDescription": "Grant specific Information about something!"
