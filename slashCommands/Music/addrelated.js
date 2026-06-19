@@ -2,7 +2,7 @@ const {
 	MessageEmbed,
 	Message
 } = require("discord.js");
-const config = require("../../botconfig/config.json");
+const config = require("../../botconfig/loadConfig");
 const ee = require("../../botconfig/embed.json");
 const settings = require("../../botconfig/settings.json");
 module.exports = {
@@ -82,7 +82,7 @@ module.exports = {
 					content: `${client.allEmojis.x} | Error: `,
 					embeds: [
 						new MessageEmbed().setColor(ee.wrongcolor)
-						.setDescription(`\`\`\`${e}\`\`\``)
+						.setDescription(`An unexpected error occurred. Please try again later.`)
 					],
 					ephemeral: true
 				})

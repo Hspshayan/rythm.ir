@@ -1,7 +1,7 @@
 const {
   MessageEmbed
 } = require("discord.js");
-const config = require("../../botconfig/config.json");
+const config = require("../../botconfig/loadConfig");
 const ee = require("../../botconfig/embed.json");
 const {
   duration

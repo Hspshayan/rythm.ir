@@ -3,7 +3,7 @@ const {
     Collection
   } = require("discord.js");
   const Discord = require("discord.js")
-  const config = require("../botconfig/config.json");
+  const config = require("../botconfig/loadConfig");
   const ee = require("../botconfig/embed.json");
   const settings = require("../botconfig/settings.json");
   //EXPORT ALL FUNCTIONS
@@ -131,9 +131,9 @@ function lyricsEmbed(lyrics, song) {
         .replace(/%{commandmemberpermissions}%/gi, options && options.command && options.command.memberpermissions ? options.command.memberpermissions.map(v => `\`${v}\``).join(",") : "%{commandmemberpermissions}%")
         .replace(/%{commandalloweduserids}%/gi, options && options.command &&options.command.alloweduserids ? options.command.alloweduserids.map(v => `<@${v}>`).join(",") : "%{commandalloweduserids}%")
         .replace(/%{commandrequiredroles}%/gi, options && options.command &&options.command.requiredroles ? options.command.requiredroles.map(v => `<@&${v}>`).join(",") : "%{commandrequiredroles}%")
-        .replace(/%{errormessage}%/gi, options && options.error && options.error.message ? options.error.message : options && options.error ? options.error : "%{errormessage}%")
-        .replace(/%{errorstack}%/gi, options && options.error && options.error.stack ? options.error.stack : options && options.error && options.error.message ? options.error.message : options && options.error ? options.error : "%{errorstack}%")
-        .replace(/%{error}%/gi, options && options.error ? options.error : "%{error}%")
+        .replace(/%{errormessage}%/gi, "An unexpected error occurred.")
+        .replace(/%{errorstack}%/gi, "An unexpected error occurred.")
+        .replace(/%{error}%/gi, "An unexpected error occurred.")
   
   }
   

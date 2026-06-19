@@ -4,7 +4,7 @@ const Discord = require(`discord.js`);
 const {
     KSoftClient
 } = require('@ksoft/api');
-const config = require(`../botconfig/config.json`);
+const config = require(`../botconfig/loadConfig`);
 const ksoft = new KSoftClient(config.ksoftapi);
 const ee = require(`../botconfig/embed.json`);
 const {
@@ -440,7 +440,7 @@ module.exports = (client) => {
                 embeds = lyricsEmbed(lyrics, newQueue.songs[0]);
               }).catch(e=>{
                 console.log(e)
-                return i.reply({content: `${client.allEmojis.x} **No Lyrics Found!** :cry:\n${String(e).substr(0, 1800)}`, ephemeral: true});
+                return i.reply({content: `${client.allEmojis.x} **No Lyrics Found!** :cry:`, ephemeral: true});
               })
               i.reply({
                 embeds: embeds, ephemeral: true
@@ -487,7 +487,7 @@ module.exports = (client) => {
       // DisTubeOptions.searchSongs = true
       .on(`searchCancel`, message => message.channel.send(`Searching canceled`).catch((e)=>console.log(e)))
       .on(`error`, (channel, e) => {
-        channel.send(`An error encountered: ${e}`).catch((e)=>console.log(e))
+        channel.send(`An error encountered. Please try again later.`).catch((e)=>console.log(e))
         console.error(e)
       })
       .on(`empty`, channel => channel.send(`Voice channel is empty! Leaving the channel...`).catch((e)=>console.log(e)))

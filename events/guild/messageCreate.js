@@ -1,5 +1,5 @@
 //Import Modules
-const config = require(`../../botconfig/config.json`);
+const config = require(`../../botconfig/loadConfig`);
 const ee = require(`../../botconfig/embed.json`);
 const settings = require(`../../botconfig/settings.json`);
 const { onCoolDown, replacemsg } = require(`../../handlers/functions`);
