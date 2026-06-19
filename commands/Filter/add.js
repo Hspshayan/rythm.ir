@@ -6,63 +6,28 @@ const config = require("../../botconfig/config.json");
 const ee = require("../../botconfig/embed.json");
 const settings = require("../../botconfig/settings.json");
 const FiltersSettings = require("../../botconfig/filters.json");
-const {
-	check_if_dj
-} = require("../../handlers/functions")
+const { validateVoiceChannelStrict, validateQueue, validateDJ, errorEmbedWithFooter, actionEmbed, handleCommandError } = require("../../handlers/shared");
 
 module.exports = {
-	name: "addfilter", //the command name for the Slash Command
+	name: "addfilter",
 
 	category: "Filter",
 	usage: "addfilter <Filter1 Filter2>",
 	aliases: ["addfilters", "add", "addf"],
 
-	description: "Add a Filter to the Filters", //the command description for Slash Command Overview
+	description: "Add a Filter to the Filters",
 	cooldown: 5,
-	requiredroles: [], //Only allow specific Users with a Role to execute a Command [OPTIONAL]
-	alloweduserids: [], //Only allow specific Users to execute a Command [OPTIONAL]
+	requiredroles: [],
+	alloweduserids: [],
 	run: async (client, message, args) => {
 		try {
-			const {
-				member,
-				guildId,
-				guild
-			} = message;
-			const {
-				channel
-			} = member.voice;
-			if (!channel) return message.reply({
-				embeds: [
-					new MessageEmbed().setColor(ee.wrongcolor).setTitle(`${client.allEmojis.x} **Please join ${guild.me.voice.channel ? "__my__" : "a"} VoiceChannel First!**`)
-				],
-			})
-			if (channel.guild.me.voice.channel && channel.guild.me.voice.channel.id != channel.id) {
-				return message.reply({
-					embeds: [new MessageEmbed()
-						.setColor(ee.wrongcolor)
-						.setFooter(ee.footertext, ee.footericon)
-						.setTitle(`${client.allEmojis.x} Join __my__ Voice Channel!`)
-						.setDescription(`<#${guild.me.voice.channel.id}>`)
-					],
-				});
-			}
+			const { member, guildId } = message;
+			const channel = validateVoiceChannelStrict(client, message);
+			if (!channel) return;
 			try {
-				let newQueue = client.distube.getQueue(guildId);
-				if (!newQueue || !newQueue.songs || newQueue.songs.length == 0) return message.reply({
-					embeds: [
-						new MessageEmbed().setColor(ee.wrongcolor).setTitle(`${client.allEmojis.x} **I am nothing Playing right now!**`)
-					],
-				})
-				if (check_if_dj(client, member, newQueue.songs[0])) {
-					return message.reply({
-						embeds: [new MessageEmbed()
-							.setColor(ee.wrongcolor)
-							.setFooter(ee.footertext, ee.footericon)
-							.setTitle(`${client.allEmojis.x}**You are not a DJ and not the Song Requester!**`)
-							.setDescription(`**DJ-ROLES:**\n> ${check_if_dj(client, member, newQueue.songs[0])}`)
-						],
-					});
-				}
+				let newQueue = validateQueue(client, message, guildId);
+				if (!newQueue) return;
+				if (!validateDJ(client, message, member, newQueue.songs[0])) return;
 				let filters = args;
 				if (filters.some(a => !FiltersSettings[a])) {
 					return message.reply({
@@ -77,7 +42,6 @@ module.exports = {
 					})
 				}
 				let toAdded = [];
-				//add new filters
 				filters.forEach((f) => {
 					if (!newQueue.filters.includes(f)) {
 						toAdded.push(f)
@@ -86,31 +50,20 @@ module.exports = {
 				if (!toAdded || toAdded.length == 0) {
 					return message.reply({
 						embeds: [
-							new MessageEmbed()
-							.setColor(ee.wrongcolor)
-							.setFooter(ee.footertext, ee.footericon)
-							.setTitle(`${client.allEmojis.x} **You did not add a Filter, which is not in the Filters yet.**`)
+							errorEmbedWithFooter(client, "**You did not add a Filter, which is not in the Filters yet.**")
 							.addField("**All __current__ Filters:**", newQueue.filters.map(f => `\`${f}\``).join(", "))
 						],
 					})
 				}
 				await newQueue.setFilter(toAdded);
 				message.reply({
-					embeds: [new MessageEmbed()
-					  .setColor(ee.color)
-					  .setTimestamp()
-					  .setTitle(`♨️ **Added ${toAdded.length} ${toAdded.length == filters.length ? "Filters": `of ${filters.length} Filters! The Rest was already a part of the Filters!`}**`)
-					  .setFooter(`💢 Action by: ${member.user.tag}`, member.user.displayAvatarURL({dynamic: true}))]
-					})
-			} catch (e) {
-				console.log(e.stack ? e.stack : e)
-				message.reply({
-					content: `${client.allEmojis.x} | Error: `,
-					embeds: [
-						new MessageEmbed().setColor(ee.wrongcolor)
-						.setDescription(`\`\`\`${e}\`\`\``)
-					],
+					embeds: [actionEmbed(
+						`**Added ${toAdded.length} ${toAdded.length == filters.length ? "Filters": `of ${filters.length} Filters! The Rest was already a part of the Filters!`}**`,
+						member
+					)]
 				})
+			} catch (e) {
+				handleCommandError(client, message, e);
 			}
 		} catch (e) {
 			console.log(String(e.stack).bgRed)
