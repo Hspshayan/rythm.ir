@@ -148,18 +148,24 @@ module.exports = (client) => {
 					client.slashCommandsData = slashCommandsData;
 					console.log(`${slashCommandsData.size} slashCommands ${`(With ${slashCommandsData.map(d => d.options).flat().length} Subcommands)`.green} Loaded for all: ${`All possible Guilds`.underline}`.brightGreen); 
 					console.log(`Because u are Using Global Settings, it can take up to 1 hour until the Commands are changed!`.bold.yellow)
-				}).catch((e)=>{});
+				}).catch((e) => {
+					console.error('[slashCommands] Failed to register global slash commands:', e.stack || e);
+				});
 			} else {
 				client.guilds.cache.map(g => g).forEach(async (guild) => {
 					try{
-						await guild.commands.set([]).catch((e)=>{});
+						await guild.commands.set([]).catch((e) => {
+							console.error(`[slashCommands] Failed to clear commands for guild ${guild.name}:`, e.message);
+						});
 						guild.commands.set(allCommands)
 						.then(slashCommandsData => {
 							client.slashCommandsData = slashCommandsData;
 							console.log(`${slashCommandsData.size} slashCommands ${`(With ${slashCommandsData.map(d => d.options).flat().length} Subcommands)`.green} Loaded for: ${`${guild.name}`.underline}`.brightGreen); 
-						}).catch((e)=>{});
+						}).catch((e) => {
+							console.error(`[slashCommands] Failed to register commands for guild ${guild.name}:`, e.message);
+						});
 					}catch (e){
-						console.log(String(e).grey)
+						console.error(`[slashCommands] Error setting up commands for guild ${guild.name}:`, e.stack || e);
 					}
 				});
 			}
@@ -168,14 +174,18 @@ module.exports = (client) => {
 		client.on("guildCreate", async (guild) => {
 			try{
 				if(!config.loadSlashsGlobal){
-					await guild.commands.set([]).catch((e)=>{});
+					await guild.commands.set([]).catch((e) => {
+						console.error(`[slashCommands] Failed to clear commands for new guild ${guild.name}:`, e.message);
+					});
 					guild.commands.set(allCommands)
 						.then(slashCommandsData => {
 							console.log(`${slashCommandsData.size} slashCommands ${`(With ${slashCommandsData.map(d => d.options).flat().length} Subcommands)`.green} Loaded for: ${`${guild.name}`.underline}`.brightGreen); 
-						}).catch((e)=>{});
+						}).catch((e) => {
+							console.error(`[slashCommands] Failed to register commands for new guild ${guild.name}:`, e.message);
+						});
 				}
 			}catch (e){
-				console.log(String(e).grey)
+				console.error(`[slashCommands] Error in guildCreate for ${guild.name}:`, e.stack || e);
 			}
 		})
 		
